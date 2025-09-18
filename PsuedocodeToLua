@@ -1,0 +1,81 @@
+1.
+print ("Enter Some Words")
+someWords = io.read()
+print(string.upper(someWords))
+
+2.
+print ("Enter the first number")
+num1 = tonumber(io.read())
+if type(num1) ~= "number" then
+    print("That's not a number, try again!")
+    num1 = io.read()
+end
+print ("Enter the second number")
+num2 = tonumber(io.read())
+if type(num2) ~= "number" then
+    print("That's not a number, try again!")
+    num2 = io.read()
+end
+total = num1 + num2
+print(total)
+
+3.
+local total = 0
+print("Enter numbers one by one. Press Enter without typing a number to finish.")
+
+while true do
+    io.write("Enter a number: ")
+    local input = io.read()
+
+    -- Attempt to convert the input to a number
+    local num = tonumber(input)
+
+    -- If tonumber returns nil, the input was not a valid number
+    if num == nil then
+        break -- Exit the loop if input is not a number
+    else
+        total = total + num -- Add the number to the total
+    end
+end
+
+print("The total sum of the numbers is: " .. total)
+
+4.
+local play_again = "y"
+
+math.randomseed(os.time()) -- Seed the random number generator once
+
+while string.lower(play_again) == "y" do
+    io.write("Enter a whole number: ")
+    local input = io.read()
+    local max_number = tonumber(input)
+
+    if max_number and max_number >= 0 and math.floor(max_number) == max_number then
+        local random_num = math.random(0, max_number)
+        print("A random number between 0 and " .. max_number .. " is: " .. random_num)
+    else
+        print("Invalid input. Please enter a non-negative whole number.")
+    end
+
+    io.write("Play again? (y/n): ")
+    play_again = io.read()
+end
+
+print("Thanks for playing!")
+
+5.
+for i = 1, 10 do
+    io.write("Enter whole number " .. i .. ": ")
+    local input = io.read()
+    local number = tonumber(input)
+
+    if number == nil or math.floor(number) ~= number then
+        print("Invalid input. Please enter a whole number.")
+    else
+        if number % 2 == 0 then
+            print("right")
+        else
+            print("left")
+        end
+    end
+end
